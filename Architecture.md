@@ -31,6 +31,8 @@ A resolver is responsible for fetching the data from the external data source. T
 REST API, GraphQl API, or a database. Resolvers can also be nested into other resolvers if
 a type of data needs more than 1 request.
 
+<img width="442" alt="image" src="https://user-images.githubusercontent.com/76557818/221537141-f3dfe97c-6291-46b3-8231-d835cac7456a.png">
+
 ## Conclusion
 After designing the c4 models, the team can come back to the models to see if what they are
 designing/ realizing align with the rest of the application. As a first next step the advice is to
