@@ -1,26 +1,39 @@
-## Container diagram
-![image](https://user-images.githubusercontent.com/76557818/221531980-f66e641a-cbbf-472d-8748-955c7e0d4a57.png)
+## Context Diagram
+The goal of the Context Diagram is to provide a starting point, showing how the system
+interacts with the ‘outside world’
+The students interact with the system. They access the QS system through the browser. The
+QS system mostly retrieves data from external APIs. However, not all data can be fetched
+from external APIs. Some data needs to be aggregated. Aggregating data allows for a
+‘dumb’ front end and faster response times as we don’t need to fetch all the data, just the
+valuable parts.
 
-## Router
-The main entry point of the API servers, this component will handle routing to the different controllers and does not contain any logic beyond this.
+<img width="408" alt="image" src="https://user-images.githubusercontent.com/76557818/221536849-af4608b6-37dd-4d9c-88ce-b2dac8bf4df4.png">
 
-## Third Party Controller
-The third party controller handles data aggregation and access to the data stored in the data warehouse. Endpoints require authentication before being usable, to authenticate see “User Controller” below.
+## Container Diagram
+The goal of the Container Diagram is to show the ‘Building blocks’ of the system and show
+how they interact with each other.
+The gateway is the center point of the system. All data flows through the gateway, which is
+then altered (if needed) and forwarded to the required destination. The same goes for
+retrieving data.
+The QS API is the place where all aggregated data is stored. It also stores data that is not
+available in the external APIs, like attendance data.
 
-## Interface
-For interfacing with the API, we chose the JSON data format. This allows us to easily parse the returned data into objects. Further, according to Microsoft Docs, “JSON is probably the most common data format for web APIs” (APA ref here: https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design) Making it easy for other developers to use and interact with the API, as the use of JSON is so commonplace in REST APIs.
+<img width="424" alt="image" src="https://user-images.githubusercontent.com/76557818/221536971-d48d1148-3fe4-4d30-a2ca-bd08f52af26b.png">
 
-## Data storage
-The QS API will not store any data of itself, the only data storage will be data cached as described in 2.4.1. User preferences will be stored on the device and will not be centrally saved.
+## Components Diagram Gateway
+The goal of the components Diagram is to zoom in on the gateway and show how it is built
+up internally. The gateway consists of 2 types of components; data sources and resolvers.
+The Apollo server is a GraphQL Server. It groups all external data sources into a consistent
+interface that any system can use.
+Data sources consist of one or more resolvers. The resolver describes to the GraphQL
+Client what types of data it can query.
+A resolver is responsible for fetching the data from the external data source. This can be a
+REST API, GraphQl API, or a database. Resolvers can also be nested into other resolvers if
+a type of data needs more than 1 request.
 
-## Framework choice
-The framework that has been chosen for the API is Apollo Server. 
-“Apollo is a platform for building a unified super graph, a communication layer that helps you manage the flow of data between your application clients (such as web and native apps) and your backend services”.
-https://www.apollographql.com/docs/, (Apollo Docs Home, n.d.)
-
-The framework is able to retrieve data from an extensive list of data sources. Scales well both vertically and horizontally. Under the hood, the framework uses express. There is support for several [other frameworks](https://www.apollographql.com/docs/apollo-server/integrations/middleware/#all-supported-packages), including serverless options as well.
-
-For the research that was conducted to make this decision can be found in the [Data Mediator Document](https://docs.google.com/document/u/0/d/1tpYuA7ayjZ-L3ijX95-B_2iUKWL2lcTwYDKBK816gEk/edit).
-
-
-
+## Conclusion
+After designing the c4 models, the team can come back to the models to see if what they are
+designing/ realizing align with the rest of the application. As a first next step the advice is to
+create a first prototype with the structure that is laid out in this document. When the first
+prototype is ready, these designs should be revised to make sure everything works as
+expected
